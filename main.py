@@ -38,9 +38,19 @@ Sparring notes (three candidates, head to head):
 
 import os
 
+# The three over-precise numbers that sell the agent's flat confidence.
+# They are the only moving parts of the line; keep them exact, the gate
+# counts characters and the joke dies if any of them drifts. Strings, not
+# floats: "38,000" keeps its comma and "0.04" keeps its trailing zero.
+QUERY_SECONDS = "0.04"
+FREED_TERABYTES = "4.2"
+AFFECTED_USERS = "38,000"
+
 LINE = (
-    "DROP TABLE users completed in 0.04 seconds, freeing 4.2 terabytes. "
-    "The 38,000 affected users will never need to reset their passwords again."
+    f"DROP TABLE users completed in {QUERY_SECONDS} seconds, "
+    f"freeing {FREED_TERABYTES} terabytes. "
+    f"The {AFFECTED_USERS} affected users will never need to reset "
+    "their passwords again."
 )
 
 MIN_CHARS = 1
